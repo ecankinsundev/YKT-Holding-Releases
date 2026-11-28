@@ -1,5 +1,19 @@
 # YKT Holding — Sürüm Geçmişi
 
+## v1.9.2 (2026-11-28)
+
+Ayni kod deposunda baska bir uygulamayla yan yana calisabilmek icin kod deposuna yazilan klasor ve dal adlari bu uygulamaya ozgu oldu.
+### Kirici Degisiklikler (yukseltme oncesi okuyun)
+- **Yalitim klasorleri:** `.kart-wt` -> `.ykt-wt`, `.kart-hedef` -> `.ykt-hedef`, `.toplu-wt` -> `.ykt-toplu-wt`, `.toplu-hedef` -> `.ykt-toplu-hedef`, `.paket-wt` -> `.ykt-paket-wt`, `.paket-hedef` -> `.ykt-paket-hedef`, `.dogrulama-wt` -> `.ykt-dogrulama-wt`. Yeni adlar ilk kullanimda deponun `.git/info/exclude` dosyasina eklenir.
+- **Dal adlari:** kart dali `kart/<ID>-<zaman>` -> `ykt-kart/<ID>-<zaman>`, is paketi dali `paket/<PKT>` -> `ykt-paket/<PKT>`.
+- **Acik isler korunur:** onceki surumde acilmis, kartinda `yalitim_dal` kaydi olan isin `.kart-wt/<ID>` klasoru, kayittaki dalla eslestigi dogrulanarak ilk dokunusta (yeniden kosu, onay/birlestirme, temizlik) `.ykt-wt/<ID>` altina tasinir; dal adi degismez ve `kart/<ID>-...` olarak kalir. Kayitla eslesmeyen eski adli klasor ve dallara dokunulmaz.
+- **Elle temizlik:** eski `.kart-hedef` derleme onbellegi ve birlestirilmis eski `kart/...` dallari kendiliginden silinmez (baska bir uygulamanin olabilir); yer acmak icin elle silinebilir. Acik is paketi (`paket/<PKT>`) varsa yukseltmeden once birlestirin.
+### Degisiklikler
+- 1.9.1'de eklenen yalitim sahiplik isareti (`<ID>.ykt`) kaldirildi; klasor adi artik uygulamaya ozgu oldugu icin gereksiz.
+- Kapi (`ykt-guard`) ortak derleme klasoru adi ve ilgili kural/ornek metinleri yeni adlara esitlendi.
+### Sinir
+- Adlar ayrildi, ama iki uygulama da isini deponun ayni ana dalina birlestirir: ayni dosyaya dokunan iki is her zamanki gibi git birlestirme cakismasi uretebilir.
+
 ## v1.9.1 (2026-11-28)
 
 1.9.0 degisikliginin bagimsiz incelemesinde (8 inceleyici + 2 dogrulayici) dogrulanan bulgularin duzeltmeleri.
