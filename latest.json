@@ -1,14 +1,14 @@
 {
-  "version": "1.9.2",
-  "notes": "YKT Holding v1.9.2 (2026-11-28)",
-  "pub_date": "2026-11-28T14:33:39.028Z",
+  "version": "1.10.0",
+  "notes": "YKT Holding v1.10.0 (2026-11-29)",
+  "pub_date": "2026-11-29T08:13:21.597Z",
   "platforms": {
     "windows-x86_64": {
       "signature": "",
-      "url": "https://github.com/ecankinsundev/YKT-Holding-Releases/releases/download/v1.9.2/YKT-Holding_1.9.2_x64-setup.exe",
-      "sha256": "1315c977b97e10e8dc6f42de2dabedba9b8139d1b0934f50f7e6671ad5339ed2",
-      "url_zip": "https://github.com/ecankinsundev/YKT-Holding-Releases/releases/download/v1.9.2/YKT-Holding_1.9.2_x64-portatif.zip",
-      "sha256_zip": "2cec3e13d680d85e1397fab1d16dc9d8fd973b579122a9c73b187d585ab55c99"
+      "url": "https://github.com/ecankinsundev/YKT-Holding-Releases/releases/download/v1.10.0/YKT-Holding_1.10.0_x64-setup.exe",
+      "sha256": "52ae2725f46aa275f22563bc3aaf324ac1fee24f8f7e703fb80fc2f672bb54a9",
+      "url_zip": "https://github.com/ecankinsundev/YKT-Holding-Releases/releases/download/v1.10.0/YKT-Holding_1.10.0_x64-portatif.zip",
+      "sha256_zip": "3c7ee12991a1309c918c48cb2e171e440ffc199a84626dd946e211195cf30f15"
     }
   }
 }
