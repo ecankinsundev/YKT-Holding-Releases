@@ -1,5 +1,26 @@
 # YKT Holding — Sürüm Geçmişi
 
+## v1.10.2 (2026-11-30)
+
+2.5D kat kesitinde odalarin ic duzeni "gercek oda" duzenine alindi ve Patron bostayken lobiye inmek yerine kendi odasinda oyalanir. Yalniz arayuz (`ykt-holding`) degisti; kart, kapi, kurulum ve veri bicimi ayni. Yukseltmede yapilacak bir sey yok.
+### Degisiklikler
+- **Masali odalarda oturma yonu (`kampus/iso_hareket.rs` `masa_merkezi`, `kampus/izometrik.rs` `masa_acisi`):** oturan artik masanin arka yaninda, sirti arka duvara donuk oturur ve odanin onune (kapiya) bakar; masa oda derinliginin %56'sindadir. Patron odasi, Holding GM ve yonetici odalari, proje/kubik ve testci odalari ayni duzendedir. Masasiz odalar (lobi, kahve/dinlenme, toplanti) degismedi. Hareket ve cizim masa yerini ayni fonksiyondan alir.
+- **Konuk koltuklari masanin onunde:** Patron odasinda iki konuk koltugu Patron'un arkasindan masanin karsi yanina alindi (sirtliklari odanin onune donuk); odul konsolu ve kose bitkileri arka duvarda, Patron'un arkasinda kalir. Yonetici odalarindaki misafir koltugu, cam sehpa ve masa lambasi yeni masa yerine gore dizilir. Patron onayi bekleyen en cok 3 ajan masanin onunde durur.
+- **Lidere danisan masanin onunde durur (`DANIS_MASA_OFSETLERI`, `danis_masa_noktasi`):** `onay-bekliyor` kartiyla lidere soru sormaya gelen ajan liderin koltugunun arkasinda degil, masasinin onunde durur. Masasi olmayan (yedek konumdaki) lider icin onceki ofsetler aynen kullanilir.
+- **Bosta Patron kendi odasinda (`RolNiyet::Ugras`, `patron_ugrasi`):** kimse karar beklemiyorken Patron (`rol: insan`) lobiye ya da kahve alanina gitmez; kendi masasinin oldugu odada sirayla oyalanir: baliklari besler, masasinda oturur, on camdan kampusu izler, baliklari besler, odullere bakar, telefonla konusur. Ugras 45 saniyede bir degisir (`UGRAS_DILIM_SN`); rozetinde ugrasin adi yazar. Karar bekleyen ajan varken, calisirken ya da cevap beklerken masasinda kalir (onceki davranis). Patron'un bu katta masasi yoksa onceki gibi sosyal odaya gider.
+- **Akvaryum (`akvaryum_ciz`, `patron_akvaryum_alani`):** Patron odasinin sol duvarina sehpa ustunde kucuk bir cam akvaryum eklendi (kum, su bitkileri, uc balik). Duragan cizilir.
+- **Oturan figur masanin arkasinda dogru ortulur (`masa_ciz` `Oturan`):** koltuk masanin arkasinda kaliyorsa masasinda oturan ajanin figuru koltukla masa arasinda cizilir; masa govdeyi orter, bas ve omuz gorunur. Onceden figur her zaman en ustte cizildigi icin kamera 180 derece cevrildiginde masanin ustune binmis gorunuyordu; bu da duzeldi. Yuruyen ve ayakta duran figurler onceki gibi en ustte cizilir.
+- **Bosta 0 FPS korunur:** kampus ugras degisimi icin yeniden cizim istemez (`izometrik_cizim_araligi` ayni). Dilim, uygulamanin baska bir nedenle cizdigi ilk karede ilerler; Patron o an yeni yerine yurur ve varinca yine durur.
+- **Testler:** `hedefleri_hesapla` yeni `dilim` parametresi alir. Iki kayitli goruntu (`izometrik_ic_kat_kesiti.png`, `izometrik_hizli_kart.png`) yeni oda duzeniyle guncellendi.
+### Dogrulanmayan
+- Ugras noktalari yalniz varsayilan kamera acisinda ve 180 derece cevrilmis kamerada goruntuyle kontrol edildi; 90 ve 270 derecede figurun mobilyayla ortusmesine bakilmadi.
+- Kurulu uygulamada gozle bakilmadi; dogrulama test goruntuleri ve testlerle yapildi.
+### Sinir
+- Akvaryumun yaninda dururken Patron'un zemin halkasi masanin arka kosesine hafif biner. Karar bekleyen soldaki konugun rozeti akvaryumun onunu kapatabilir.
+- Ayakta duran figurler mobilyaya gore siralanmaz (her zaman en ustte); yuruyus sirasinda mobilyanin onunden geciyormus gibi gorunebilir (onceki davranis).
+- Elle boyutlandirilmis, derinligi 4 karodan az odalarda masa one tasmasin diye geride tutulur; koltuk arka duvara ya da konsola sikisir.
+- Tepeden gorunum kipi (`ic.rs`) degismedi; bu surum yalniz 2.5D izometrik kat kesitini etkiler.
+
 ## v1.10.1 (2026-11-30)
 
 1.10.0 YKT'nin Claude oturumlarini kendi yapilandirma klasoruyle (`CLAUDE_CONFIG_DIR=~/.ykt/claude-ev`) baslatiyordu, ama Claude Code calisma klasorunden surucu kokune dogru her UST klasordeki `CLAUDE.md`, `CLAUDE.local.md` ve `.claude/` talimatlarini da "proje talimati" olarak yukler ve bunu `CLAUDE_CONFIG_DIR` engellemez. Ornek ya da kod klasoru ev klasorunun altindaysa (`C:/Users/<ad>/YKT-Holding-App`, `C:/Users/<ad>/YKT_Git/...`) ortak `~/.claude/CLAUDE.md` (baska araclarin talimatlari) bu yolla yine YKT oturumlarina giriyordu (bu makinede denendi: ev altindaki calisma klasorunde yukleniyor, ev disinda yuklenmiyor). Ortak `~/.claude/settings.json` kancalari bu yolla yuklenmiyor (denendi); sizan yalniz talimat dosyalariydi.

@@ -10,24 +10,24 @@
 </p>
 
 <p align="center">
-  <strong>Güncel Sürüm:</strong> <code>v1.10.1</code> (2026-11-30) &nbsp;·&nbsp;
-  <a href="https://github.com/ecankinsundev/YKT-Holding-Releases/releases/tag/v1.10.1">Sürüm Sayfası</a> &nbsp;·&nbsp;
+  <strong>Güncel Sürüm:</strong> <code>v1.10.2</code> (2026-11-30) &nbsp;·&nbsp;
+  <a href="https://github.com/ecankinsundev/YKT-Holding-Releases/releases/tag/v1.10.2">Sürüm Sayfası</a> &nbsp;·&nbsp;
   <a href="CHANGELOG.md">Tüm Sürüm Notları</a>
 </p>
 
 ---
 
-## İndirme (v1.10.1)
+## İndirme (v1.10.2)
 
 | Platform | Paket Türü | İndirme Bağlantısı | SHA-256 |
 |---|---|---|---|
-| **Windows x64** | Kurulum Sihirbazı (Önerilen) | [`YKT-Holding_1.10.1_x64-setup.exe`](https://github.com/ecankinsundev/YKT-Holding-Releases/releases/download/v1.10.1/YKT-Holding_1.10.1_x64-setup.exe) | `b6ec5803d47a72f7d5d9895d622e35b07a541be4193674af7c0acb3e4ef0bdba` |
-| **Windows x64** | Portatif Arşiv (Kurulumsuz) | [`YKT-Holding_1.10.1_x64-portatif.zip`](https://github.com/ecankinsundev/YKT-Holding-Releases/releases/download/v1.10.1/YKT-Holding_1.10.1_x64-portatif.zip) | `f3c38dc92e434d36f3ce41399c04791439a9476adc203a0313063c6b5c31a20a` |
-| **Güncelleme Manifestosu** | Sürüm Kaydı | [`latest.json`](https://github.com/ecankinsundev/YKT-Holding-Releases/releases/download/v1.10.1/latest.json) | — |
+| **Windows x64** | Kurulum Sihirbazı (Önerilen) | [`YKT-Holding_1.10.2_x64-setup.exe`](https://github.com/ecankinsundev/YKT-Holding-Releases/releases/download/v1.10.2/YKT-Holding_1.10.2_x64-setup.exe) | `dc308459e5f5f3418cf739a648a59bfe6930eb9a78d2b470385b0b4e64994c43` |
+| **Windows x64** | Portatif Arşiv (Kurulumsuz) | [`YKT-Holding_1.10.2_x64-portatif.zip`](https://github.com/ecankinsundev/YKT-Holding-Releases/releases/download/v1.10.2/YKT-Holding_1.10.2_x64-portatif.zip) | `07e2ec221499473d5234a3c13057710a3fcd9b93ced28f3abced82e5edca8f2c` |
+| **Güncelleme Manifestosu** | Sürüm Kaydı | [`latest.json`](https://github.com/ecankinsundev/YKT-Holding-Releases/releases/download/v1.10.2/latest.json) | — |
 
 > **Bütünlük Doğrulama (PowerShell):**
 > ```powershell
-> (Get-FileHash .\YKT-Holding_1.10.1_x64-setup.exe -Algorithm SHA256).Hash.ToLower() -eq "b6ec5803d47a72f7d5d9895d622e35b07a541be4193674af7c0acb3e4ef0bdba"
+> (Get-FileHash .\YKT-Holding_1.10.2_x64-setup.exe -Algorithm SHA256).Hash.ToLower() -eq "dc308459e5f5f3418cf739a648a59bfe6930eb9a78d2b470385b0b4e64994c43"
 > ```
 > Çıktı `True` dönmelidir.
 
@@ -47,12 +47,12 @@
 ## Kurulum
 
 ### Seçenek 1 — Windows Kurulum Dosyası (Önerilen)
-1. Yukarıdaki tablodan **`YKT-Holding_1.10.1_x64-setup.exe`** dosyasını indirin ve çalıştırın (yönetici izni gerektirmez).
+1. Yukarıdaki tablodan **`YKT-Holding_1.10.2_x64-setup.exe`** dosyasını indirin ve çalıştırın (yönetici izni gerektirmez).
 2. Uygulama `%LOCALAPPDATA%\YKT Holding` klasörüne kurulur, kullanıcı `PATH` ortam değişkenine `ykt` komutunu ekler ve Başlat Menüsü / Masaüstü kısayollarını oluşturur.
 3. **YKT Holding** uygulamasını açın; ilk açılış sihirbazı çalışma klasörünüzü, şirket/ekip yapınızı ve `ykt-guard` güvenlik kapılarını otomatik yapılandırır.
 
 ### Seçenek 2 — Portatif ZIP (Kurulumsuz)
-1. **`YKT-Holding_1.10.1_x64-portatif.zip`** arşivini dilediğiniz klasöre çıkartın.
+1. **`YKT-Holding_1.10.2_x64-portatif.zip`** arşivini dilediğiniz klasöre çıkartın.
 2. Klasör içindeki `ykt-holding.exe` dosyasını çalıştırın.
 
 ### Mevcut Sürümden Güncelleme
@@ -90,22 +90,26 @@ ykt gm-yerel               # Holding Genel Müdürü ile terminal oturumu aç
 
 ---
 
-## Mevcut Sürümde Neler Var? (v1.10.1)
+## Mevcut Sürümde Neler Var? (v1.10.2)
 
-1.10.0 YKT'nin Claude oturumlarini kendi yapilandirma klasoruyle (`CLAUDE_CONFIG_DIR=~/.ykt/claude-ev`) baslatiyordu, ama Claude Code calisma klasorunden surucu kokune dogru her UST klasordeki `CLAUDE.md`, `CLAUDE.local.md` ve `.claude/` talimatlarini da "proje talimati" olarak yukler ve bunu `CLAUDE_CONFIG_DIR` engellemez. Ornek ya da kod klasoru ev klasorunun altindaysa (`C:/Users/<ad>/YKT-Holding-App`, `C:/Users/<ad>/YKT_Git/...`) ortak `~/.claude/CLAUDE.md` (baska araclarin talimatlari) bu yolla yine YKT oturumlarina giriyordu (bu makinede denendi: ev altindaki calisma klasorunde yukleniyor, ev disinda yuklenmiyor). Ortak `~/.claude/settings.json` kancalari bu yolla yuklenmiyor (denendi); sizan yalniz talimat dosyalariydi.
-### Yukseltmede yapilacak (bir kez)
-- **`ykt kur --yenile`**: dislama listesi kurulumda yazilir. Kurulu paket ilk acilista bunu kendisi kosar; kaynaktan kuranlar elle calistirir. Yapilmazsa `ykt saglik` `claude-evi` kaleminde (puansiz) "ust klasordeki talimat dosyalari yuklenebilir: `ykt kur --yenile`" der.
+2.5D kat kesitinde odalarin ic duzeni "gercek oda" duzenine alindi ve Patron bostayken lobiye inmek yerine kendi odasinda oyalanir. Yalniz arayuz (`ykt-holding`) degisti; kart, kapi, kurulum ve veri bicimi ayni. Yukseltmede yapilacak bir sey yok.
 ### Degisiklikler
-- **Dislama listesi (`ykt-core/src/kosu_ayari.rs` `talimat_dislamalari`):** kokler ornek, kod ve hafiza (vault) klasorleri ile ev klasorudur. Her kokun tum ust klasorleri (surucu kokune kadar) ve ev klasorunun kendisi adaydir; ornek, kod ya da hafiza klasorunun kendisi ya da icindeki aday atlanir (o klasorun talimatlari YKT'nindir; ornek ev klasoruyse ev de atlanir). Her aday `A` icin `A/CLAUDE.md`, `A/CLAUDE.local.md`, `A/.claude/CLAUDE.md`, `A/.claude/CLAUDE.local.md`, `A/.claude/**` yazilir; yollar `/` ile, sirali ve tekil (her kurulumda ayni). `~/.ykt` hicbir zaman aday degildir. Ornek: ev `C:/Users/x`, ornek `C:/Users/x/YKT-Holding-App`, kod `C:/Users/x/YKT_Git` icin `C:/`, `C:/Users` ve `C:/Users/x` altindaki bes girdi (15 girdi).
-- **Nereye yazilir (`ykt/src/kur.rs` `kur_claude`):** (1) `~/.ykt/claude/settings.json` (`--settings` ile verilen kosu ayari; kart kosusu, sohbet koprusu, `ykt gm` / `ykt gm-yerel`): dosya YKT'nindir, her kurulumda yeniden uretilir. (2) `<ornek>/.claude/settings.json` (ornek klasorunde acilan oturumlar: yerel planlayici, grup sohbeti cevabi, `ykt kurulus`, Patron'un orada elle actigi `claude`): birlestirilir. (3) `~/.ykt/claude-ev/settings.json` (YKT'nin Claude evinin kullanici ayari; `--settings` vermeyen ama `CLAUDE_CONFIG_DIR` alan cagrilar: kota yoklamasi, ekip siniflandirmasi, Patron PowerShell'indeki `claude` ve "Oturumu Devral"): birlestirilir. Birlestirilen dosyalarda yalniz YKT'nin onceki kurulumda yazdigi girdiler (`~/.ykt/kurulum-manifest.json` `talimat_dislama`) guncellenir; kullanicinin girdileri ve dosyanin diger alanlari kalir, `claudeMdExcludes` dizi degilse dokunulmaz (uyari).
-- **Saglik (`ykt/src/saglik.rs` `claude_evi`):** kosu ayarinda beklenen `claudeMdExcludes` girdilerinden biri eksikse puansiz bulgu.
+- **Masali odalarda oturma yonu (`kampus/iso_hareket.rs` `masa_merkezi`, `kampus/izometrik.rs` `masa_acisi`):** oturan artik masanin arka yaninda, sirti arka duvara donuk oturur ve odanin onune (kapiya) bakar; masa oda derinliginin %56'sindadir. Patron odasi, Holding GM ve yonetici odalari, proje/kubik ve testci odalari ayni duzendedir. Masasiz odalar (lobi, kahve/dinlenme, toplanti) degismedi. Hareket ve cizim masa yerini ayni fonksiyondan alir.
+- **Konuk koltuklari masanin onunde:** Patron odasinda iki konuk koltugu Patron'un arkasindan masanin karsi yanina alindi (sirtliklari odanin onune donuk); odul konsolu ve kose bitkileri arka duvarda, Patron'un arkasinda kalir. Yonetici odalarindaki misafir koltugu, cam sehpa ve masa lambasi yeni masa yerine gore dizilir. Patron onayi bekleyen en cok 3 ajan masanin onunde durur.
+- **Lidere danisan masanin onunde durur (`DANIS_MASA_OFSETLERI`, `danis_masa_noktasi`):** `onay-bekliyor` kartiyla lidere soru sormaya gelen ajan liderin koltugunun arkasinda degil, masasinin onunde durur. Masasi olmayan (yedek konumdaki) lider icin onceki ofsetler aynen kullanilir.
+- **Bosta Patron kendi odasinda (`RolNiyet::Ugras`, `patron_ugrasi`):** kimse karar beklemiyorken Patron (`rol: insan`) lobiye ya da kahve alanina gitmez; kendi masasinin oldugu odada sirayla oyalanir: baliklari besler, masasinda oturur, on camdan kampusu izler, baliklari besler, odullere bakar, telefonla konusur. Ugras 45 saniyede bir degisir (`UGRAS_DILIM_SN`); rozetinde ugrasin adi yazar. Karar bekleyen ajan varken, calisirken ya da cevap beklerken masasinda kalir (onceki davranis). Patron'un bu katta masasi yoksa onceki gibi sosyal odaya gider.
+- **Akvaryum (`akvaryum_ciz`, `patron_akvaryum_alani`):** Patron odasinin sol duvarina sehpa ustunde kucuk bir cam akvaryum eklendi (kum, su bitkileri, uc balik). Duragan cizilir.
+- **Oturan figur masanin arkasinda dogru ortulur (`masa_ciz` `Oturan`):** koltuk masanin arkasinda kaliyorsa masasinda oturan ajanin figuru koltukla masa arasinda cizilir; masa govdeyi orter, bas ve omuz gorunur. Onceden figur her zaman en ustte cizildigi icin kamera 180 derece cevrildiginde masanin ustune binmis gorunuyordu; bu da duzeldi. Yuruyen ve ayakta duran figurler onceki gibi en ustte cizilir.
+- **Bosta 0 FPS korunur:** kampus ugras degisimi icin yeniden cizim istemez (`izometrik_cizim_araligi` ayni). Dilim, uygulamanin baska bir nedenle cizdigi ilk karede ilerler; Patron o an yeni yerine yurur ve varinca yine durur.
+- **Testler:** `hedefleri_hesapla` yeni `dilim` parametresi alir. Iki kayitli goruntu (`izometrik_ic_kat_kesiti.png`, `izometrik_hizli_kart.png`) yeni oda duzeniyle guncellendi.
 ### Dogrulanmayan
-- `claudeMdExcludes` canli denemede yalniz `--settings` ile verilen dosyadan denendi (mutlak yol ve `/**` glob birlikte yazildi; hangisinin eslestigi ayri denenmedi). Ornek klasorunun proje ayari ve YKT'nin Claude evindeki kullanici ayari katmanindan okunmasi Claude Code belgelerine dayanir, bu surumde canli denenmedi.
-- Surucu harfi buyuk yazilir (`C:/`); Claude Code'un yol eslestirmesi buyuk/kucuk harf duyarliysa ve calisma klasoru kucuk harfli surucuyle verilirse eslesmeyebilir (denenmedi). Parantez gibi glob ozel karakteri iceren ust klasor adlari kacislanmaz.
+- Ugras noktalari yalniz varsayilan kamera acisinda ve 180 derece cevrilmis kamerada goruntuyle kontrol edildi; 90 ve 270 derecede figurun mobilyayla ortusmesine bakilmadi.
+- Kurulu uygulamada gozle bakilmadi; dogrulama test goruntuleri ve testlerle yapildi.
 ### Sinir
-- Disaridan baglanmis bir kod deposu (`kod_yolu`) ornek/kod/hafiza koklerinin disindaysa onun ust klasorleri listeye girmez (ev ve ev'in ustleri yine dislanir).
-- Model havuzunda acik profil klasoru olan hesapla kosan oturumlar o profilin ayarini kullanir; kart kosusu `--settings` ile dislamayi yine alir, ama o profille elle acilan oturumlar almaz.
-- YKT'nin Claude evinde giris yapilmamissa (geri dusus) ortak `~/.claude/CLAUDE.md` Claude Code icin kullanici talimatidir; liste onu da kapsar, ama Claude Code'un kullanici talimatina dislama uygulayip uygulamadigi denenmedi. Kesin yalitim icin `ykt claude giris`.
+- Akvaryumun yaninda dururken Patron'un zemin halkasi masanin arka kosesine hafif biner. Karar bekleyen soldaki konugun rozeti akvaryumun onunu kapatabilir.
+- Ayakta duran figurler mobilyaya gore siralanmaz (her zaman en ustte); yuruyus sirasinda mobilyanin onunden geciyormus gibi gorunebilir (onceki davranis).
+- Elle boyutlandirilmis, derinligi 4 karodan az odalarda masa one tasmasin diye geride tutulur; koltuk arka duvara ya da konsola sikisir.
+- Tepeden gorunum kipi (`ic.rs`) degismedi; bu surum yalniz 2.5D izometrik kat kesitini etkiler.
 
 ---
 
