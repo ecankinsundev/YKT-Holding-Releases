@@ -10,24 +10,24 @@
 </p>
 
 <p align="center">
-  <strong>Güncel Sürüm:</strong> <code>v1.10.0</code> (2026-11-29) &nbsp;·&nbsp;
-  <a href="https://github.com/ecankinsundev/YKT-Holding-Releases/releases/tag/v1.10.0">Sürüm Sayfası</a> &nbsp;·&nbsp;
+  <strong>Güncel Sürüm:</strong> <code>v1.10.1</code> (2026-11-30) &nbsp;·&nbsp;
+  <a href="https://github.com/ecankinsundev/YKT-Holding-Releases/releases/tag/v1.10.1">Sürüm Sayfası</a> &nbsp;·&nbsp;
   <a href="CHANGELOG.md">Tüm Sürüm Notları</a>
 </p>
 
 ---
 
-## İndirme (v1.10.0)
+## İndirme (v1.10.1)
 
 | Platform | Paket Türü | İndirme Bağlantısı | SHA-256 |
 |---|---|---|---|
-| **Windows x64** | Kurulum Sihirbazı (Önerilen) | [`YKT-Holding_1.10.0_x64-setup.exe`](https://github.com/ecankinsundev/YKT-Holding-Releases/releases/download/v1.10.0/YKT-Holding_1.10.0_x64-setup.exe) | `52ae2725f46aa275f22563bc3aaf324ac1fee24f8f7e703fb80fc2f672bb54a9` |
-| **Windows x64** | Portatif Arşiv (Kurulumsuz) | [`YKT-Holding_1.10.0_x64-portatif.zip`](https://github.com/ecankinsundev/YKT-Holding-Releases/releases/download/v1.10.0/YKT-Holding_1.10.0_x64-portatif.zip) | `3c7ee12991a1309c918c48cb2e171e440ffc199a84626dd946e211195cf30f15` |
-| **Güncelleme Manifestosu** | Sürüm Kaydı | [`latest.json`](https://github.com/ecankinsundev/YKT-Holding-Releases/releases/download/v1.10.0/latest.json) | — |
+| **Windows x64** | Kurulum Sihirbazı (Önerilen) | [`YKT-Holding_1.10.1_x64-setup.exe`](https://github.com/ecankinsundev/YKT-Holding-Releases/releases/download/v1.10.1/YKT-Holding_1.10.1_x64-setup.exe) | `b6ec5803d47a72f7d5d9895d622e35b07a541be4193674af7c0acb3e4ef0bdba` |
+| **Windows x64** | Portatif Arşiv (Kurulumsuz) | [`YKT-Holding_1.10.1_x64-portatif.zip`](https://github.com/ecankinsundev/YKT-Holding-Releases/releases/download/v1.10.1/YKT-Holding_1.10.1_x64-portatif.zip) | `f3c38dc92e434d36f3ce41399c04791439a9476adc203a0313063c6b5c31a20a` |
+| **Güncelleme Manifestosu** | Sürüm Kaydı | [`latest.json`](https://github.com/ecankinsundev/YKT-Holding-Releases/releases/download/v1.10.1/latest.json) | — |
 
 > **Bütünlük Doğrulama (PowerShell):**
 > ```powershell
-> (Get-FileHash .\YKT-Holding_1.10.0_x64-setup.exe -Algorithm SHA256).Hash.ToLower() -eq "52ae2725f46aa275f22563bc3aaf324ac1fee24f8f7e703fb80fc2f672bb54a9"
+> (Get-FileHash .\YKT-Holding_1.10.1_x64-setup.exe -Algorithm SHA256).Hash.ToLower() -eq "b6ec5803d47a72f7d5d9895d622e35b07a541be4193674af7c0acb3e4ef0bdba"
 > ```
 > Çıktı `True` dönmelidir.
 
@@ -47,12 +47,12 @@
 ## Kurulum
 
 ### Seçenek 1 — Windows Kurulum Dosyası (Önerilen)
-1. Yukarıdaki tablodan **`YKT-Holding_1.10.0_x64-setup.exe`** dosyasını indirin ve çalıştırın (yönetici izni gerektirmez).
+1. Yukarıdaki tablodan **`YKT-Holding_1.10.1_x64-setup.exe`** dosyasını indirin ve çalıştırın (yönetici izni gerektirmez).
 2. Uygulama `%LOCALAPPDATA%\YKT Holding` klasörüne kurulur, kullanıcı `PATH` ortam değişkenine `ykt` komutunu ekler ve Başlat Menüsü / Masaüstü kısayollarını oluşturur.
 3. **YKT Holding** uygulamasını açın; ilk açılış sihirbazı çalışma klasörünüzü, şirket/ekip yapınızı ve `ykt-guard` güvenlik kapılarını otomatik yapılandırır.
 
 ### Seçenek 2 — Portatif ZIP (Kurulumsuz)
-1. **`YKT-Holding_1.10.0_x64-portatif.zip`** arşivini dilediğiniz klasöre çıkartın.
+1. **`YKT-Holding_1.10.1_x64-portatif.zip`** arşivini dilediğiniz klasöre çıkartın.
 2. Klasör içindeki `ykt-holding.exe` dosyasını çalıştırın.
 
 ### Mevcut Sürümden Güncelleme
@@ -90,29 +90,22 @@ ykt gm-yerel               # Holding Genel Müdürü ile terminal oturumu aç
 
 ---
 
-## Mevcut Sürümde Neler Var? (v1.10.0)
+## Mevcut Sürümde Neler Var? (v1.10.1)
 
-Claude Code her oturumda ortak `~/.claude` klasorunu (kancalar ve ortam, `CLAUDE.md`, `agents/`, `skills/`, eklentiler), Antigravity CLI (`agy`) ortak `~/.gemini` klasorunu (`config/hooks.json`, `AGENTS.md`/`GEMINI.md`, `config/mcp_config.json`, `config/skills`, `config/plugins`, `antigravity-cli/settings.json`) yukler; ayni makinedeki baska bir uygulama oraya kendi kancalarini ya da kurallarini yazinca YKT'nin baslattigi oturumlar da onlari yukluyordu, YKT de kendi Antigravity kapisini ortak `~/.gemini/config/hooks.json` dosyasina yaziyordu. YKT artik ortak klasorlere ne yazar ne de oradan yukler: oturumlari kendi yapilandirma klasorleriyle ("YKT'nin Claude evi" `~/.ykt/claude-ev`, "YKT'nin Antigravity evi" `~/.ykt/gemini-ev`) baslar.
+1.10.0 YKT'nin Claude oturumlarini kendi yapilandirma klasoruyle (`CLAUDE_CONFIG_DIR=~/.ykt/claude-ev`) baslatiyordu, ama Claude Code calisma klasorunden surucu kokune dogru her UST klasordeki `CLAUDE.md`, `CLAUDE.local.md` ve `.claude/` talimatlarini da "proje talimati" olarak yukler ve bunu `CLAUDE_CONFIG_DIR` engellemez. Ornek ya da kod klasoru ev klasorunun altindaysa (`C:/Users/<ad>/YKT-Holding-App`, `C:/Users/<ad>/YKT_Git/...`) ortak `~/.claude/CLAUDE.md` (baska araclarin talimatlari) bu yolla yine YKT oturumlarina giriyordu (bu makinede denendi: ev altindaki calisma klasorunde yukleniyor, ev disinda yuklenmiyor). Ortak `~/.claude/settings.json` kancalari bu yolla yuklenmiyor (denendi); sizan yalniz talimat dosyalariydi.
 ### Yukseltmede yapilacak (bir kez)
-- **`ykt claude giris`** (kendi oturumunda, Patron): `claude auth login` YKT'nin Claude eviyle calisir; tarayicida girisi tamamla. Kimlik `~/.ykt/claude-ev/.credentials.json` dosyasinda durur. `ykt claude durum` klasoru, giris durumunu ve etkin klasoru gosterir.
-- **Giris yapilana kadar geri dusus:** oturumlar onceki surumdeki gibi ortak `~/.claude` ile baslar, hicbir sey bozulmaz. `ykt saglik` yeni `claude-evi` kaleminde (puansiz) uyarir, `ykt kur` "Kuruldu:" ozeti tek satirla soyler.
-- Onceki ortak klasordeki oturum gecmisi YKT'nin Claude evine tasinmaz: giristen once acilmis bir kartin ya da sohbetin `--resume` oturumu (Oturumu Devral, sohbet koprusu) yeni klasorde bulunmaz; sohbet koprusu bu durumda yeni konusma acar.
-- **`ykt kur --yenile`** (Antigravity icin): `agy` ayri klasoru destekliyorsa YKT kapisini `~/.ykt/gemini-ev/config/hooks.json` dosyasina yazar, ortak `~/.gemini/config/hooks.json` icinden yalniz kendi `ykt-guard-*` girdisini cikarir ve onceki surumlerin orada biraktigi `hooks.json.ykt-yedek-*` dosyalarini siler. Antigravity icin ayrica giris gerekmez: Windows'ta `agy` kimligi isletim sistemi anahtarliginda durur ve yeni klasorde de gecerlidir (bu makinede denendi). Diger isletim sistemlerinde giris istenirse bir kez `agy --gemini_dir ~/.ykt/gemini-ev` ile giris yapin (denenmedi).
-- Ortak `~/.gemini` altindaki onceki `agy` konusmalari YKT'nin Antigravity evinde bulunmaz: once acilmis bir kartin surdurulecek `agy` konusmasi (`--conversation`) yeni klasorde yoktur.
+- **`ykt kur --yenile`**: dislama listesi kurulumda yazilir. Kurulu paket ilk acilista bunu kendisi kosar; kaynaktan kuranlar elle calistirir. Yapilmazsa `ykt saglik` `claude-evi` kaleminde (puansiz) "ust klasordeki talimat dosyalari yuklenebilir: `ykt kur --yenile`" der.
 ### Degisiklikler
-- **Ortam her Claude baslatmasina (`ykt-core/src/kosu_ayari.rs` `claude_ortami`):** kart kosusu (canli ve gercek konsol; claude/ollama/gecit), sohbet koprusu, `ykt gm` / `ykt gm-yerel`, yerel planlayici (`ykt gorev`, `ykt kurulus`), grup sohbeti, ekip siniflandirmasi, kota yoklamasi, giris sorgusu (`claude auth status`) ve Patron PowerShell'i ("Oturumu Devral") `CLAUDE_CONFIG_DIR=~/.ykt/claude-ev` alir. Model havuzunda acik profil klasoru olan hesap secildiyse o hesabin profili kazanir.
-- **Okuyanlar etkin klasorden:** Demir koprusu oturum kayitlari ve transcript'ler, hesap izi (`.claude.json`) giris yapildiysa YKT'nin Claude evinden okunur. Hesap geneli kota tahmini (`ykt butce`) hem YKT'nin Claude evinin hem ortak `~/.claude`'un `projects/` kayitlarini tarar (ortak klasor yalniz okunur, ayni mesaj bir kez sayilir).
-- **Calisma alani guveni:** `ykt kur` guveni `~/.ykt/claude-ev/.claude.json` dosyasina yazar; ortak `~/.claude.json`'a artik yazmaz. `--kaldir` ortak dosyaya ve YKT'nin Claude evine dokunmaz.
-- **Kapi (`ykt-guard`):** `~/.ykt/claude-ev/.credentials.json` ajan oturumunda okunmaz (gomulu kural); `ykt claude giris` ajan oturumunda komut yasagi (`kapi-temel.json`, ornek `kapilar.json`, deterministik `ykt` alt komut denetimi). Hicbir kural gevsetilmedi.
-- **YKT'nin Antigravity evi (`ykt-core/src/kosu_ayari.rs` `gemini_evi`, `gemini_bayragi`, `etkin_gemini_klasoru`; `ykt/src/gemini_evi.rs`):** `agy` belgelenmemis ust duzey `--gemini_dir=<yol>` bayragini kabul ediyor (`agy` 1.5.19'da denendi; ortam degiskenleri etkisiz). YKT bu bayragi `agy` baslatan her cagriya ILK arguman olarak verir: kart kosusu, `agy models` kimlik sorgusu (`ykt motor kontrol`, calisan on kontrolu), `agy update` (`ykt motor guncelle`) ve kota yoklamasi (`agy -p /usage`, `ykt butce --canli`). Boylece YKT'nin `agy` oturumlari ortak `~/.gemini` altindaki kanca, `AGENTS.md`/`GEMINI.md`, MCP, skill ve eklentileri yuklemez; kendi kapisi yalniz `~/.ykt/gemini-ev/config/hooks.json` dosyasindadir (`~/.ykt/gemini-ev`'e `AGENTS.md` yazilmaz; holding kurallari istemdeki yonergeyle verilir).
-- **Destek yoklamasi ve geri dusus:** bayrak belgelenmemis oldugu icin `agy` kendini guncelleyince kalkabilir. `ykt kur` ve her `agy` cagrisi oncesinde `agy` ikilisinin kimligi (tam yol, boyut, degisme zamani) `~/.ykt/gemini-ev/.ykt-destek` isaretiyle karsilastirilir; farkliysa `agy --gemini_dir=<yol> help` yoklanir (~400 ms, dosya olusturmaz), gecerse isaret yenilenir, gecmezse silinir. Isaret ve kanca dosyasi yoksa YKT onceki davranisa doner (kapi ortak `~/.gemini/config/hooks.json` icinde kendi anahtariyla); `ykt kur` bunu acikca yazar.
-- **Kapisiz `agy` kosusu baslamaz:** kosu on kontrolu ve `agy` baslatilmadan hemen onceki son denetim, kosunun GERCEKTEN yukleyecegi `hooks.json` dosyasinda (bayrak varsa `~/.ykt/gemini-ev`, yoksa ortak `~/.gemini`) YKT kapisini arar; yoksa kosu acik mesajla reddedilir (or. "Antigravity bu surumde ayri klasoru kabul etmiyor ... ve ortak klasorde YKT kapisi yok: `ykt kur --yenile`").
-- **Durum:** `ykt saglik` yeni puansiz `gemini-evi` kalemi; `ykt motor kontrol` ciktisinin sonunda tek satir (klasor, etkin/degil, etkin klasor); `ykt kur` "Kuruldu:" ozetinde tek satir. `ykt kur --kaldir` YKT'nin Antigravity evindeki kanca dosyasini ve isareti kaldirir, ortak `hooks.json` icinden yalniz kendi girdisini cikarir; `~/.ykt/gemini-ev/antigravity-cli` (konusma gecmisi) silinmez.
-- **Kapi (Antigravity evi):** `~/.ykt/gemini-ev/**` gomulu `~/.ykt/**` yazma yasagina ve `**/hooks.json` yasagina girer (ajan kendi kapisini degistiremez); `~/.ykt/gemini-ev/antigravity-cli/**` ajan oturumunda okunmaz (gomulu kural, ortak `~/.gemini/antigravity-cli/**` yasaginin karsiligi).
-- **Duzeltme, `ykt proje yeniden-adlandir` (`ykt/src/proje.rs` `yeniden_adlandir_kapsamli`, `klasor_plani`):** kayitlar (sirket `CLAUDE.md` Projeler satiri, kart `cwd`, vault hub notu) kod yolunu yeni ada ceviriyor, kod klasoru ise eski adla kaliyordu; yeni kartlar var olmayan klasore aciliyordu. Artik varsayilan kod klasorunun altindaki `<...>/<eski>` klasoru `<...>/<yeni>` olarak, `<kok>/projeler/<eski>/` plan klasoru `<kok>/projeler/<yeni>/` olarak yeniden adlandirilir (hedef varsa islem reddedilir, hicbir sey yazilmaz; klasor tasinamazsa kayit yazilmaz, kayit yazilamazsa klasor adi geri alinir). Depodaki bagli calisma agaclari (`.ykt-wt/<ID>` vb.) `git worktree repair` ile onarilir. Kayitlardaki kod ve plan yolu kelime degisimine birakilmaz, klasorun gercek konumunu gosterir: baglanti dosyasindaki `kod_yolu` ile disaridan verilmis depo ve altyapi projesi yeniden adlandirilmaz, yollari aynen kalir. `--kuru` ve ozet "kod klasoru X -> Y" / "plan klasoru X -> Y" satirlarini gosterir; `--kaynak-dahil` yeni klasor yolunda calisir. Kadrodaki `ek_projeler` girdileri ("Proje" ve "sirket/Proje") de yeni ada cevrilir. Vault hub notu once sirketin kendi vault'unda (`ykt.json` `vaultlar` / `vault_yollari`), sonra varsayilan vault'ta aranir; onceden sirkete ozel vault'taki hub notu adlandirilmiyordu. Arsivdeki projenin adi degistirilemez (`--kuru` dahil; once arsivden geri alinmali): arsiv kaydi proje adiyla tutuldugu icin adi degisen arsivli proje etkin gorunuyor, geri alinamiyordu.
+- **Dislama listesi (`ykt-core/src/kosu_ayari.rs` `talimat_dislamalari`):** kokler ornek, kod ve hafiza (vault) klasorleri ile ev klasorudur. Her kokun tum ust klasorleri (surucu kokune kadar) ve ev klasorunun kendisi adaydir; ornek, kod ya da hafiza klasorunun kendisi ya da icindeki aday atlanir (o klasorun talimatlari YKT'nindir; ornek ev klasoruyse ev de atlanir). Her aday `A` icin `A/CLAUDE.md`, `A/CLAUDE.local.md`, `A/.claude/CLAUDE.md`, `A/.claude/CLAUDE.local.md`, `A/.claude/**` yazilir; yollar `/` ile, sirali ve tekil (her kurulumda ayni). `~/.ykt` hicbir zaman aday degildir. Ornek: ev `C:/Users/x`, ornek `C:/Users/x/YKT-Holding-App`, kod `C:/Users/x/YKT_Git` icin `C:/`, `C:/Users` ve `C:/Users/x` altindaki bes girdi (15 girdi).
+- **Nereye yazilir (`ykt/src/kur.rs` `kur_claude`):** (1) `~/.ykt/claude/settings.json` (`--settings` ile verilen kosu ayari; kart kosusu, sohbet koprusu, `ykt gm` / `ykt gm-yerel`): dosya YKT'nindir, her kurulumda yeniden uretilir. (2) `<ornek>/.claude/settings.json` (ornek klasorunde acilan oturumlar: yerel planlayici, grup sohbeti cevabi, `ykt kurulus`, Patron'un orada elle actigi `claude`): birlestirilir. (3) `~/.ykt/claude-ev/settings.json` (YKT'nin Claude evinin kullanici ayari; `--settings` vermeyen ama `CLAUDE_CONFIG_DIR` alan cagrilar: kota yoklamasi, ekip siniflandirmasi, Patron PowerShell'indeki `claude` ve "Oturumu Devral"): birlestirilir. Birlestirilen dosyalarda yalniz YKT'nin onceki kurulumda yazdigi girdiler (`~/.ykt/kurulum-manifest.json` `talimat_dislama`) guncellenir; kullanicinin girdileri ve dosyanin diger alanlari kalir, `claudeMdExcludes` dizi degilse dokunulmaz (uyari).
+- **Saglik (`ykt/src/saglik.rs` `claude_evi`):** kosu ayarinda beklenen `claudeMdExcludes` girdilerinden biri eksikse puansiz bulgu.
+### Dogrulanmayan
+- `claudeMdExcludes` canli denemede yalniz `--settings` ile verilen dosyadan denendi (mutlak yol ve `/**` glob birlikte yazildi; hangisinin eslestigi ayri denenmedi). Ornek klasorunun proje ayari ve YKT'nin Claude evindeki kullanici ayari katmanindan okunmasi Claude Code belgelerine dayanir, bu surumde canli denenmedi.
+- Surucu harfi buyuk yazilir (`C:/`); Claude Code'un yol eslestirmesi buyuk/kucuk harf duyarliysa ve calisma klasoru kucuk harfli surucuyle verilirse eslesmeyebilir (denenmedi). Parantez gibi glob ozel karakteri iceren ust klasor adlari kacislanmaz.
 ### Sinir
-- **Antigravity bayragi belgelenmemistir:** `agy` bir gun `--gemini_dir`i kaldirirsa YKT otomatik olarak ortak `~/.gemini`ye geri duser ve kapi orada degilse `agy` kosularini reddeder (`ykt kur --yenile` kapiyi ortak dosyaya yazar). `antigravity-cli/settings.json` (`trustedWorkspaces`, `permissions`) YKT tarafindan yazilmaz; ortak dosyadaki bu ayarlar YKT'nin `agy` oturumlarina artik uygulanmaz.
-- YKT'nin baslatmadigi Claude oturumlari (Patron'un kendi terminalinde `claude`, Claude masaustu) ortak `~/.claude`'u kullanmaya devam eder; Claude masaustundeki bir GM oturumu, giristen sonra Demir koprusunun baktigi klasorde olmaz (GM'yi `ykt gm` ile baslatin).
+- Disaridan baglanmis bir kod deposu (`kod_yolu`) ornek/kod/hafiza koklerinin disindaysa onun ust klasorleri listeye girmez (ev ve ev'in ustleri yine dislanir).
+- Model havuzunda acik profil klasoru olan hesapla kosan oturumlar o profilin ayarini kullanir; kart kosusu `--settings` ile dislamayi yine alir, ama o profille elle acilan oturumlar almaz.
+- YKT'nin Claude evinde giris yapilmamissa (geri dusus) ortak `~/.claude/CLAUDE.md` Claude Code icin kullanici talimatidir; liste onu da kapsar, ama Claude Code'un kullanici talimatina dislama uygulayip uygulamadigi denenmedi. Kesin yalitim icin `ykt claude giris`.
 
 ---
 
