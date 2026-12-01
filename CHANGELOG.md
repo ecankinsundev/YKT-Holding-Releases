@@ -1,5 +1,43 @@
 # YKT Holding — Sürüm Geçmişi
 
+## v1.10.3 (2026-12-01)
+
+Uc is birlikte: (1) bir ajanin Patron'un kimligini ya da adini tasimasi engellendi, (2) 2.5D ve tepeden gorunumde varsayilan bina ici yerlesim kareye yakin dizilir ve sosyal / kahve odasi ofis boyunca uzanir, (3) sosyal alana etkinlikler, odalara role ozgu tek nesne, koridora ortak esyalar geldi.
+### Yukseltmede yapilacak (bir kez)
+- `ykt saglik` yeni `sahip-kimligi` kaleminde bulgu veriyorsa: adi gecen ajanin `sirketler/<sirket>/kadro.json` icindeki `id` ve `ad` alanlarini degistir (`ev_masa` / `proje_masalari` yollarindaki ve `kampus.json` icindeki `oda-<id>` oda kimligini de). Duzeltilene kadar o ajanin kartlari kosturulmaz. Bulgu yoksa yapilacak bir sey yok.
+- Elle yerlesimli (`yerlesim: elle`) binalar aynen kalir. Yeni duzeni almak icin binanin icinde `Duzenle (E)` > `Otomatik yerlesim`.
+### Sahip kimligi korumasi
+- **Neden:** `patron` kimligi kart `onay:`, denetim `kim:` ve olay `ajan:` alanlarinda Patron'u gosterir. Proje sihirbaziyla acilmis bir e2e test ajaninin kimligi `patron`, adi "Patron" olmustu; kayitlari Patron'unkiyle karisirdi ve 1.10.2'de odasinda "Baliklari besliyor" gorunuyordu.
+- **Kural (`ykt-core/src/marka.rs` `sahibe_ayrilmis_mi`):** insan olmayan bir ajanin kimligi ya da gorunen adi, sozcuklerinden biri `patron` ise ya da kadrodaki `rol: insan` kayitlarinin kimligini / adini art arda iceriyorsa ayrilmistir. `patron`, `Patron 2`, `patron2`, `patron-testci` ayrilmistir; sahibin adi "Eren" iken `eren-2` de. `patronaj`, `Erenay` serbesttir. Turkce harfler ASCII'ye katlanir, buyuk / kucuk harf fark etmez.
+- **Nerede reddedilir:** Ayarlar > Personel ekle / duzenle (`yonetim::personel_uygula`), haritada ada cift tikla ad degistirme (`ad_degistir`), ise alma (`personel::ise_al`), proje sihirbazinda yeni ajan (`ykt/src/proje.rs`); ekip onerisi ad havuzundan boyle bir ad onermez (`ekip.rs`). `rol: insan` kaydi bu adlari tasir.
+- **Var olan ihlal:** `ykt saglik` puansiz `sahip-kimligi` kaleminde ajan, ad ve sirketi yazar. Kart kosucusu (`calisan`) boyle bir ajanin kartini baslatmaz: kart `engel: izin` olur, Gunluk'e neden yazilir.
+- **Bosta Patron ugrasi yalniz insan icin:** 1.10.2'deki ugras ("Baliklari besliyor" vb.) kimligi `patron` olan ajana da uygulaniyordu; artik yalniz `rol: insan`.
+### Kareye yakin yerlesim ve ofis boyunca sosyal alan
+- **Izgara (`kampus/ofis.rs` `izgara`, `diz`):** otomatik yerlesimde kat, eni ile boyu birbirine en yakin olacak sutun sayisiyla dizilir (esitlikte genis olan; en cok 6 hucre, en genis odanin hucre sayisi alt sinir). Ornek: 6 tek masali oda 3 sutun x 2 satir (23 x 22 karo); 12 oda 4 sutun x 3 satir. Onceden satira 6 hucre sigdigi icin ofisler yatay bir seritti. Siralar ayni: yonetim, proje odalari, ortak alanlar.
+- **Sosyal / kahve odasi (`tur: mutfak`):** ortak alanlarin sonuna dizilir ve satirinin son odasiysa ofisin sag kenarina kadar uzar; tek basinaysa ofisin bir ucundan obur ucuna serit olur. Yaninda baska ortak oda (toplanti, lobi) varsa satirin kalanini doldurur. Yonetim Kati (tek kat, hepsi yonetici) eskisi gibi.
+- **Degismeyen:** Merkez Ofis'in dort odali duzeni (iki yonetim odasi, lobi, kahve) ayni cikar; `yerlesim: elle` binalar okunur, dokunulmaz.
+- Tepeden gorunum kipi de ayni izgarayi kullandigi icin orada da binalar kareye yakin dizilir.
+### Sosyal etkinlikler (`kampus/iso_sosyal.rs`)
+- **Bolgeler:** sosyal odasi genisligine gore soldan saga bolgelere ayrilir (bolge en az 136 birim): kahve kosesi, oyun konsolu (TV + iki minder), langirt, masa tenisi, dinlenme kosesi. 6 karoluk standart kahve odasi tek bolgedir ve eskisi gibi cizilir; 3 hucrelik serit kahve + oyun konsolu + langirt, 4 hucrelik serit masa tenisini de alir. Bolge sinirlarinda sebil ve otomat durur.
+- **Dagitim (`dagit`):** bosta ajanlar etkinlik gruplarina ajan kimligi ve zaman diliminden uretilen karmayla dagitilir: ayni girdi hep ayni dagitimi verir, dilim degisince (yaklasik 3 dakikada bir) dagitim degisir. Bir grup sirasi gelince kalan ajanlardan yuvasi kadarini alir: oyun konsolunda iki oyuncu + iki izleyici, langirtta dort kisiye kadar, masa tenisinde iki kisi, kahve ve dinlenmede ikiser kisi. Iki kisilik oyuna tek kisi dusmez (tek kalan kahveye gider ya da tek basina TV izler). Yuvadan cok ajan varsa fazlasi eski sirali bekleme noktalarina dizilir.
+- **Rozet:** "Kahve molasi", "PlayStation oynuyor", "Maci izliyor", "TV izliyor", "Langirt oynuyor", "Masa tenisi oynuyor", "Dinleniyor".
+- **Bolgesiz kat:** katta birden cok bolgeye ayrilan sosyal odasi yoksa (or. Merkez Ofis) onceki sirali yerlesim aynen kullanilir.
+- **Bosta 0 FPS korunur:** kampus dagitim icin yeniden cizim istemez; dilim, uygulamanin baska bir nedenle cizdigi ilk karede ilerler.
+- Oyun masasinin (langirt, masa tenisi) arkasinda duran ajan masadan once cizilir; masa govdesini orter.
+### Ofis esyalari
+- **Role ozgu tek oda nesnesi (`oda_nesnesi`):** calisma odasinin arka duvarinda, odanin ilk masa sahibinin rolune gore tek bir nesne durur (masa kosesindeki kisisel esyayla ayni rol / beceri sinifi): yazilimci akis semali kod tahtasi, testci gecti / kaldi listeli test panosu, sistemci sunucu kabini, donanimci osiloskoplu olcum tezgahi, guvenlik testcisi celik kasa, mobil cihaz standi, arastirmaci kitaplik, tasarimci sovale, veri analisti grafik ekrani, icerik / ses mikrofon ve hoparlor, hukuk klasor dolabi, operasyon takvim panosu, kubikte oturan yonetici planlama panosu. Sahipsiz odada kosede saksi. Patron, Holding GM ve yonetici odalarinin kendi dekoru aynen durur.
+- **Koridor:** sol omurgada her oda satirinin hizasinda sirayla sebil, saksi bitkisi, yazici. Asansorlu katta asansor kapisinin onu bos kalir.
+### Testler
+- Oda konumlari bilerek degistigi icin 10 kayitli goruntu yeni goruntulere bakilarak guncellendi (2 izometrik, 8 tepeden gorunum). `duzenle_ve_geri_al` ve `genis_binada_adlar_kisalmaz_tuval_kayar` yeni izgaraya uyarlandi (ikincisi tasmayi yatayda ya da dikeyde kabul eder).
+### Dogrulanmayan
+- Kart kosucusundaki sahip kimligi engeli ayri bir testle sinanmadi (derleniyor, mevcut testleri bozmuyor).
+- Yeni esyalar ve etkinlik noktalari yalniz varsayilan kamera acisinda goruntuyle kontrol edildi; dondurulmus acilarda ortusmeye bakilmadi.
+### Sinir
+- Sozcuk bazli kural harf oyunlarini yakalamaz (`patr0n`, `p-a-t-r-o-n`).
+- Ajan kimligini degistiren bir komut yok; var olan ihlal `kadro.json` elle duzenlenerek giderilir.
+- Yan yana duran ajanlarin rozetleri birbirinin ya da arkadaki ajanin ustunu kapatabilir.
+- Tepeden gorunum kipinde genis sosyal odanin ici eski esya yerlesimiyle (tezgah, buzdolabi, tek masa) cizilir; etkinlikler yalniz 2.5D kiptedir.
+
 ## v1.10.2 (2026-11-30)
 
 2.5D kat kesitinde odalarin ic duzeni "gercek oda" duzenine alindi ve Patron bostayken lobiye inmek yerine kendi odasinda oyalanir. Yalniz arayuz (`ykt-holding`) degisti; kart, kapi, kurulum ve veri bicimi ayni. Yukseltmede yapilacak bir sey yok.
