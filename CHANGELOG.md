@@ -1,5 +1,25 @@
 # YKT Holding — Sürüm Geçmişi
 
+## v1.10.4 (2026-12-01)
+
+1.10.3 sonrasi Patron'un istedigi iki duzeltme ile gercek ornek verisinde bulunan bir tek duzelik giderildi; 1.10.3'te dogrulanmayan kalemler sinandi. Yukseltmede yapilacak bir sey yok.
+### Degisiklikler
+- **Yonetim katlarinda sebil yok (`kampus/izometrik.rs` `yonetim_kati_mi`, `omurga_esyasi`):** koridordaki sebil yalniz normal ofis katlarinda durur. Yonetim Kati (sirket binasinin en ust kati) ve masali odalarinin hepsi yonetici / Patron odasi olan kat (Merkez Ofis) yonetim katidir; orada sebilin yerine saksi gelir. Proje katinda bir yonetici odasi bulunmasi kati yonetim kati yapmaz.
+- **Oda nesnesi once role gore (`oda_nesnesi`):** 1.10.3 nesneyi masa esyasiyla ayni sirayla (once beceri, sonra rol) seciyordu; herkesin becerisi ayni olan sirkette (or. mobil sirketi) uc odada ayni cihaz standi cikiyordu. Artik once rol belirler (13 rol); beceri sinifi yalniz taninmayan rolde kullanilir. Masa kosesindeki kisisel esya (`masa_esyasi`) degismedi.
+- **Derleme artigi temizligi (`paket/paketle.js` `hedefBuda`):** paketleme her kosusunda ortak cargo hedefi `%TEMP%\ykt-build` ve kendi hedef klasorundeki bayat derleme birimlerini siler. Cargo eski birimleri kendisi temizlemez: surum ya da bagimlilik degisince her hedef yeni bir ozet klasorune derlenir, eskisi yerinde kalir (`ykt-holding` test ikilileri hedef basina yaklasik 640 MB; ortak hedef dort gunde 152 GB olmustu). Kural: her paketin her hedefi (fingerprint adi) icin en yeni iki ozet klasoru ve `incremental` altinda her adin en yeni iki klasoru kalir. Silinen birim gerekirse yeniden derlenir; kaynak ve cikti dosyalarina dokunulmaz.
+### Testler
+- Yeni: `sebil_yalniz_normal_ofis_katinda`, `oda_nesnesi_role_ozgu_ve_tek_duze_degil` (rol beceriden once), `test-paketle.js` `hedefBuda` testi.
+- **1.10.3'te sinanmayan kosucu engeli artik sinaniyor:** `crates/ykt/tests/katalog.rs` `vaka_43_sahip_kimligi_tasiyan_ajanin_karti_kosturulmaz`: kimligi `patron` olan ajanin karti `--kart` ile reddedilir ve motor baslamaz, dongu (`--tek`) karti `engel: IZIN` yapar ve nedeni Gunluk'e yazar, `ykt saglik` ihlali bildirir; kadroda kimlik ve ad duzeltilince ayni kart kosar.
+- **Test yarisi giderildi (`crates/ykt/src/calisan.rs`):** `yalitim_build_rs_patron_onayi_bekler_test_eklemek_bekletmez` ile `yalitim_patron_degisikligi_geri_yuklenmez_ihlal_degil` ayni gecici klasor etiketini kullaniyordu; paralel kosuda biri digerinin klasorunu siliyor, test ara sira "kart kilidi alinamadi" ile kaliyordu. Etiket ayrildi. Urun kodu degismedi.
+- `docs/TEST-KATALOG.md`: vaka 43 satiri eklendi (`vaka_37a_katalogda_sessiz_atlama_yok` bunu sart kosar).
+- **1.10.4 numarasiyla tam kosu:** lint 0 uyari (calisma alani); `ykt-core` 432, `ykt-guard` 118, `ykt` 890, `ykt-holding` 527 gecti. Ilk kosuda kalan uc test: yukaridaki yaris ve eksik katalog satiri duzeltilip yeniden kosuldu; `bes_yuz_kartta_kurulum_yerlesim_ve_cizim_50_ms_alti` (50 ms sinirli zamanlama testi) makine yukluyken uc kez kaldi (50,7 / 82,1 / 56,9 ms), yuk bitince gecti, degistirilmedi.
+- **Gorsel dogrulama (ornek verisinin Temp altindaki salt okunur kopyasiyla):** dort binanin butun katlari dort kamera acisinda goruntulendi. Varsayilan acida Merkez Ofis, iki ofis kati ve bir Yonetim Kati; bir ofis katinda 90 ve 180 derece tek tek bakildi: yerlesim, sosyal serit, oda nesneleri dogru, yonetim katlarinda sebil yok.
+### Dogrulanmayan
+- 270 derece kamera acisina ve ornekteki dorduncu binanin goruntulerine bakilmadi (uretildi).
+### Sinir
+- Dondurulmus kamerada oda nesneleri on duvardaki oda adinin yaninda durur; oyun kosesindeki TV ekrani arkadan da gorunur (cizim yon ayirt etmez).
+- `hedefBuda` yalniz yeni cargo duzenini (`build/<paket>/<ozet>/`) tanir; eski duzende (`deps/`) hicbir sey silmez.
+
 ## v1.10.3 (2026-12-01)
 
 Uc is birlikte: (1) bir ajanin Patron'un kimligini ya da adini tasimasi engellendi, (2) 2.5D ve tepeden gorunumde varsayilan bina ici yerlesim kareye yakin dizilir ve sosyal / kahve odasi ofis boyunca uzanir, (3) sosyal alana etkinlikler, odalara role ozgu tek nesne, koridora ortak esyalar geldi.
