@@ -10,24 +10,24 @@
 </p>
 
 <p align="center">
-  <strong>Güncel Sürüm:</strong> <code>v1.10.4</code> (2026-12-01) &nbsp;·&nbsp;
-  <a href="https://github.com/ecankinsundev/YKT-Holding-Releases/releases/tag/v1.10.4">Sürüm Sayfası</a> &nbsp;·&nbsp;
+  <strong>Güncel Sürüm:</strong> <code>v1.10.5</code> (2026-12-02) &nbsp;·&nbsp;
+  <a href="https://github.com/ecankinsundev/YKT-Holding-Releases/releases/tag/v1.10.5">Sürüm Sayfası</a> &nbsp;·&nbsp;
   <a href="CHANGELOG.md">Tüm Sürüm Notları</a>
 </p>
 
 ---
 
-## İndirme (v1.10.4)
+## İndirme (v1.10.5)
 
 | Platform | Paket Türü | İndirme Bağlantısı | SHA-256 |
 |---|---|---|---|
-| **Windows x64** | Kurulum Sihirbazı (Önerilen) | [`YKT-Holding_1.10.4_x64-setup.exe`](https://github.com/ecankinsundev/YKT-Holding-Releases/releases/download/v1.10.4/YKT-Holding_1.10.4_x64-setup.exe) | `5d18a9adf48db1b409e45db45b46cbfdb2b1fa5f709aaf6dcf6973bc16d23bc6` |
-| **Windows x64** | Portatif Arşiv (Kurulumsuz) | [`YKT-Holding_1.10.4_x64-portatif.zip`](https://github.com/ecankinsundev/YKT-Holding-Releases/releases/download/v1.10.4/YKT-Holding_1.10.4_x64-portatif.zip) | `37bbef2fa1035783a335e162cb532c147c60c4bf88f3a139db52f247e301c724` |
-| **Güncelleme Manifestosu** | Sürüm Kaydı | [`latest.json`](https://github.com/ecankinsundev/YKT-Holding-Releases/releases/download/v1.10.4/latest.json) | — |
+| **Windows x64** | Kurulum Sihirbazı (Önerilen) | [`YKT-Holding_1.10.5_x64-setup.exe`](https://github.com/ecankinsundev/YKT-Holding-Releases/releases/download/v1.10.5/YKT-Holding_1.10.5_x64-setup.exe) | `aebe367a1e5920dc0bc524de02bca244a92a4d2832b3fe6ee646412a4940757e` |
+| **Windows x64** | Portatif Arşiv (Kurulumsuz) | [`YKT-Holding_1.10.5_x64-portatif.zip`](https://github.com/ecankinsundev/YKT-Holding-Releases/releases/download/v1.10.5/YKT-Holding_1.10.5_x64-portatif.zip) | `762cc5ed9640cdfc31e55c13bd6033dad9f6a7f31b454b8acb7fe256388bb075` |
+| **Güncelleme Manifestosu** | Sürüm Kaydı | [`latest.json`](https://github.com/ecankinsundev/YKT-Holding-Releases/releases/download/v1.10.5/latest.json) | — |
 
 > **Bütünlük Doğrulama (PowerShell):**
 > ```powershell
-> (Get-FileHash .\YKT-Holding_1.10.4_x64-setup.exe -Algorithm SHA256).Hash.ToLower() -eq "5d18a9adf48db1b409e45db45b46cbfdb2b1fa5f709aaf6dcf6973bc16d23bc6"
+> (Get-FileHash .\YKT-Holding_1.10.5_x64-setup.exe -Algorithm SHA256).Hash.ToLower() -eq "aebe367a1e5920dc0bc524de02bca244a92a4d2832b3fe6ee646412a4940757e"
 > ```
 > Çıktı `True` dönmelidir.
 
@@ -47,12 +47,12 @@
 ## Kurulum
 
 ### Seçenek 1 — Windows Kurulum Dosyası (Önerilen)
-1. Yukarıdaki tablodan **`YKT-Holding_1.10.4_x64-setup.exe`** dosyasını indirin ve çalıştırın (yönetici izni gerektirmez).
+1. Yukarıdaki tablodan **`YKT-Holding_1.10.5_x64-setup.exe`** dosyasını indirin ve çalıştırın (yönetici izni gerektirmez).
 2. Uygulama `%LOCALAPPDATA%\YKT Holding` klasörüne kurulur, kullanıcı `PATH` ortam değişkenine `ykt` komutunu ekler ve Başlat Menüsü / Masaüstü kısayollarını oluşturur.
 3. **YKT Holding** uygulamasını açın; ilk açılış sihirbazı çalışma klasörünüzü, şirket/ekip yapınızı ve `ykt-guard` güvenlik kapılarını otomatik yapılandırır.
 
 ### Seçenek 2 — Portatif ZIP (Kurulumsuz)
-1. **`YKT-Holding_1.10.4_x64-portatif.zip`** arşivini dilediğiniz klasöre çıkartın.
+1. **`YKT-Holding_1.10.5_x64-portatif.zip`** arşivini dilediğiniz klasöre çıkartın.
 2. Klasör içindeki `ykt-holding.exe` dosyasını çalıştırın.
 
 ### Mevcut Sürümden Güncelleme
@@ -90,25 +90,29 @@ ykt gm-yerel               # Holding Genel Müdürü ile terminal oturumu aç
 
 ---
 
-## Mevcut Sürümde Neler Var? (v1.10.4)
+## Mevcut Sürümde Neler Var? (v1.10.5)
 
-1.10.3 sonrasi Patron'un istedigi iki duzeltme ile gercek ornek verisinde bulunan bir tek duzelik giderildi; 1.10.3'te dogrulanmayan kalemler sinandi. Yukseltmede yapilacak bir sey yok.
+1.10.4'un "Sinir" bolumundeki iki gorsel kusur giderildi ve bir rapor kartini 1 USD'de yarim birakan sabit butce tavani kaldirildi. Kod ve goruntuler Claude ile Antigravity (agy) arasinda iki tur capraz incelendi; yalniz iki tarafin onayladigi degisiklikler girdi. Yukseltmede yapilacak bir sey yok.
 ### Degisiklikler
-- **Yonetim katlarinda sebil yok (`kampus/izometrik.rs` `yonetim_kati_mi`, `omurga_esyasi`):** koridordaki sebil yalniz normal ofis katlarinda durur. Yonetim Kati (sirket binasinin en ust kati) ve masali odalarinin hepsi yonetici / Patron odasi olan kat (Merkez Ofis) yonetim katidir; orada sebilin yerine saksi gelir. Proje katinda bir yonetici odasi bulunmasi kati yonetim kati yapmaz.
-- **Oda nesnesi once role gore (`oda_nesnesi`):** 1.10.3 nesneyi masa esyasiyla ayni sirayla (once beceri, sonra rol) seciyordu; herkesin becerisi ayni olan sirkette (or. mobil sirketi) uc odada ayni cihaz standi cikiyordu. Artik once rol belirler (13 rol); beceri sinifi yalniz taninmayan rolde kullanilir. Masa kosesindeki kisisel esya (`masa_esyasi`) degismedi.
-- **Derleme artigi temizligi (`paket/paketle.js` `hedefBuda`):** paketleme her kosusunda ortak cargo hedefi `%TEMP%\ykt-build` ve kendi hedef klasorundeki bayat derleme birimlerini siler. Cargo eski birimleri kendisi temizlemez: surum ya da bagimlilik degisince her hedef yeni bir ozet klasorune derlenir, eskisi yerinde kalir (`ykt-holding` test ikilileri hedef basina yaklasik 640 MB; ortak hedef dort gunde 152 GB olmustu). Kural: her paketin her hedefi (fingerprint adi) icin en yeni iki ozet klasoru ve `incremental` altinda her adin en yeni iki klasoru kalir. Silinen birim gerekirse yeniden derlenir; kaynak ve cikti dosyalarina dokunulmaz.
+- **Oda nesnesi her kamera acisinda gorsel arka duvarda (`kampus/izometrik.rs` `calisma_odasi_esyasi_ciz`, `oda_nesnesi_yeri`):** cam duvarlar ve oda adi gorunume gore cizilirken nesne dunyaya gore duruyordu; 180 derecede on duvardaki oda adinin ustune, 90 derecede acik on kenara dusuyor, panolar arkadan gorunuyordu. Nesne artik kamera acisina gore donmus oda alaninin arka duvarina, duvarin %72'sine yerlesir, izleyiciye donuktur ve dar odada yan duvarlardan tasmaz. 0 derecede konum degismedi.
+- **Duvar panosu arkadaki odanin isim levhasina dusmez (`pano_levhaya_duser_mi`):** 90 ve 270 derecede odalar arasinda tek hucrelik aralik kalir; izdusumde sag arka duvardaki pano arkadaki odanin on duvar levhasinin tam yazisina biniyordu. Aralik `PANO_LEVHA_BOSLUGU`ndan (34) dar ve izdusum hizasi arkadaki odaya denk geliyorsa pano sol arka duvara asilir (levhalar yalniz on-sol duvardadir; sol arka duvar hicbirine dusmez). Pano hep arka katmanda cizilir.
+- **Oyun kosesindeki TV arkadan bakinca ekran gostermez (`tv_arkadan_mi`, `oyun_kosesi_ciz`, `oyun_tv_ciz`):** 90 ve 180 derecede ekran yerine arka kapak (govde, havalandirma cizgileri, guc isigi) cizilir; bu acilarda TV ve konsol minderlerde oturanlarin onunde kaldigi icin onlardan sonra cizilir.
+- **Kart basina USD / tur tavani yazilmaz (`ykt/src/pm.rs`, `rapor.rs`, `proje.rs`, `paket.rs`):** Patron'un 2026-10-28 karari (kart basina sinir yok, tek sinir haftalik kota) calisan dongusunde uygulaniyordu ama kart acan kod sabit tavan yazmaya devam ediyordu: rapor karti 1 USD / 20 tur, sapma karti 1 / 20, PY tur karti 1 / 15, WBS paket kartlari 3 / 40, kesif ve ilk kartlar 2 (ya da paket degeri) / 30. `YOM-GNL-0001` rapor karti bu yuzden `error_max_budget_usd: Reached maximum budget ($1)` ile kaldi. Bu kartlar artik `butce_usd` / `tur_siniri` satiri olmadan acilir; yalniz WBS'te acikca yazilan `Butce` / `Tur` karta gecer. Paket semasindaki `akis[].butce_usd` eski paketlerle uyum icin okunur, karta yazilmaz.
+- **`ykt saglik` butcesiz karti kusurlu saymaz (`saglik.rs` `kart_eksikleri`):** `butce_usd` / `tur_siniri` bos ya da yoksa bulgu yok; doluysa sayi olmali.
+- **Karne tablosu (`ykt-holding/src/yonetim.rs`):** kisinin kartlarinda acik butce yoksa "Maliyet (USD / butce)" sutunu `1.08 / 0` yerine `1.08 / -` gosterir.
+- `docs/SAGLIK.md`, `docs/CALISAN.md`, `docs/PAKETLER.md`: ayni kural.
 ### Testler
-- Yeni: `sebil_yalniz_normal_ofis_katinda`, `oda_nesnesi_role_ozgu_ve_tek_duze_degil` (rol beceriden once), `test-paketle.js` `hedefBuda` testi.
-- **1.10.3'te sinanmayan kosucu engeli artik sinaniyor:** `crates/ykt/tests/katalog.rs` `vaka_43_sahip_kimligi_tasiyan_ajanin_karti_kosturulmaz`: kimligi `patron` olan ajanin karti `--kart` ile reddedilir ve motor baslamaz, dongu (`--tek`) karti `engel: IZIN` yapar ve nedeni Gunluk'e yazar, `ykt saglik` ihlali bildirir; kadroda kimlik ve ad duzeltilince ayni kart kosar.
-- **Test yarisi giderildi (`crates/ykt/src/calisan.rs`):** `yalitim_build_rs_patron_onayi_bekler_test_eklemek_bekletmez` ile `yalitim_patron_degisikligi_geri_yuklenmez_ihlal_degil` ayni gecici klasor etiketini kullaniyordu; paralel kosuda biri digerinin klasorunu siliyor, test ara sira "kart kilidi alinamadi" ile kaliyordu. Etiket ayrildi. Urun kodu degismedi.
-- `docs/TEST-KATALOG.md`: vaka 43 satiri eklendi (`vaka_37a_katalogda_sessiz_atlama_yok` bunu sart kosar).
-- **1.10.4 numarasiyla tam kosu:** lint 0 uyari (calisma alani); `ykt-core` 432, `ykt-guard` 118, `ykt` 890, `ykt-holding` 527 gecti. Ilk kosuda kalan uc test: yukaridaki yaris ve eksik katalog satiri duzeltilip yeniden kosuldu; `bes_yuz_kartta_kurulum_yerlesim_ve_cizim_50_ms_alti` (50 ms sinirli zamanlama testi) makine yukluyken uc kez kaldi (50,7 / 82,1 / 56,9 ms), yuk bitince gecti, degistirilmedi.
-- **Gorsel dogrulama (ornek verisinin Temp altindaki salt okunur kopyasiyla):** dort binanin butun katlari dort kamera acisinda goruntulendi. Varsayilan acida Merkez Ofis, iki ofis kati ve bir Yonetim Kati; bir ofis katinda 90 ve 180 derece tek tek bakildi: yerlesim, sosyal serit, oda nesneleri dogru, yonetim katlarinda sebil yok.
+- Yeni: `oyun_tvsi_yalniz_90_ve_180_derecede_arkadan_gorunur`, `oda_nesnesi_arka_duvarin_sag_yarisinda_ve_duvar_icinde_kalir`, `pano_yalniz_yakin_arkadaki_levhanin_izdusumune_duser`, `butce_ve_tur_siniri_olmayan_kart_kusurlu_sayilmaz`; `rapor_karti_ve_notu_uctan_uca` ve proje ilk kart testi kartta `butce_usd:` / `tur_siniri:` satiri olmadigini dogrular.
+- **1.10.5 numarasiyla tam kosu:** lint 0 uyari (calisma alani, butun hedefler); `ykt-core` 432, `ykt-guard` 118, `ykt` 891, `ykt-holding` 530, `ykt-graph` 26, `ykt-voice` 31, `ykt-browser` 47 gecti, kalan yok; `test-paketle.js` 17 / 17. Kayitli arayuz goruntuleri (snapshot) guncellenmeden gecti. Ilk `ykt` kosusu `katalog` testleri sirasinda bellek azaldigi icin disaridan sonlandirildi (o an dort vaka kaldi gorundu); `katalog` tek basina yeniden kosuldu (49 gecti, 4 yoksayilan), kalan test dosyalari ayrica kosuldu.
+- **Gorsel dogrulama (ornek verisinin Temp altindaki salt okunur kopyasiyla):** dort binanin butun katlari dort kamera acisinda (32 goruntu) duzeltmeden once ve sonra uretildi. 0 derecede sekiz goruntunun yedisi 1.10.4 ile bayt bayt ayni, biri 15 pikselde en cok 2 birimlik kanal farki tasiyor (pano kosesi, kayan nokta yuvarlamasi). 90 / 180 / 270 derecede uc binanin ofis katlarina iki inceleyici ayri ayri bakti: nesneler arka duvarda, levhalar acik, TV arka kapagi ve derinlik sirasi dogru.
+- **Birlikte calisma denemesi (YKT Holding + BYS Ofis, 2026-12-02 09:22-09:24):** iki uygulama ayni anda uc gercek kart kosturdu (YKT: Claude ve Antigravity, BYS: Antigravity). Surec agaclari, oturum klasorleri (`~/.ykt/claude-ev`, `~/.ykt/gemini-ev` karsisinda ortak `~/.claude`, `~/.gemini`), denetim / olay gunlukleri, kancalar ve depo dallari her uygulamanin kendi alaninda kaldi; capraz iz bulunmadi.
 ### Dogrulanmayan
-- 270 derece kamera acisina ve ornekteki dorduncu binanin goruntulerine bakilmadi (uretildi).
+- BYS Ofis'in Claude motoruyla kart kosusu (BYS dongusu karti Antigravity'ye yonlendirdi) ve iki uygulamanin ayni kod deposunda kart kosturmasi denenmedi.
+- Yeni cizim yalniz ornekteki dort binanin yerlesiminde goruldu; elle yerlesimli, cok dar ya da cok genis odali katta bakilmadi (birim testler dar oda sinirini kapsar).
 ### Sinir
-- Dondurulmus kamerada oda nesneleri on duvardaki oda adinin yaninda durur; oyun kosesindeki TV ekrani arkadan da gorunur (cizim yon ayirt etmez).
-- `hedefBuda` yalniz yeni cargo duzenini (`build/<paket>/<ozet>/`) tanir; eski duzende (`deps/`) hicbir sey silmez.
+- Sol arka duvara gecen pano bazi acilarda izdusumde asansor kabininin kenarina yaklasir (kat rozeti kapanmaz). Arka duvara yasli yuksek yer nesneleri (kabin, kitaplik) tek hucrelik aralikta arkadaki levhanin alt kenarina degebilir.
+- Uzak makineden gelen kartta (`ortak/gelen.rs`) `butce_usd` / `tur_siniri` yerel ust sinira kirpilmaya devam eder (yoksa 3 USD / 40 tur yazilir): baska makineden gelen karta karsi guvenlik siniridir, bu surumde bilerek degistirilmedi.
+- Bu surumden once acilmis kartlardaki `butce_usd` / `tur_siniri` degerleri yerinde kalir; yeniden kosturulacak kartta alan elle bosaltilmalidir.
 
 ---
 

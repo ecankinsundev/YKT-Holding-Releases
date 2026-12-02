@@ -1,5 +1,29 @@
 # YKT Holding — Sürüm Geçmişi
 
+## v1.10.5 (2026-12-02)
+
+1.10.4'un "Sinir" bolumundeki iki gorsel kusur giderildi ve bir rapor kartini 1 USD'de yarim birakan sabit butce tavani kaldirildi. Kod ve goruntuler Claude ile Antigravity (agy) arasinda iki tur capraz incelendi; yalniz iki tarafin onayladigi degisiklikler girdi. Yukseltmede yapilacak bir sey yok.
+### Degisiklikler
+- **Oda nesnesi her kamera acisinda gorsel arka duvarda (`kampus/izometrik.rs` `calisma_odasi_esyasi_ciz`, `oda_nesnesi_yeri`):** cam duvarlar ve oda adi gorunume gore cizilirken nesne dunyaya gore duruyordu; 180 derecede on duvardaki oda adinin ustune, 90 derecede acik on kenara dusuyor, panolar arkadan gorunuyordu. Nesne artik kamera acisina gore donmus oda alaninin arka duvarina, duvarin %72'sine yerlesir, izleyiciye donuktur ve dar odada yan duvarlardan tasmaz. 0 derecede konum degismedi.
+- **Duvar panosu arkadaki odanin isim levhasina dusmez (`pano_levhaya_duser_mi`):** 90 ve 270 derecede odalar arasinda tek hucrelik aralik kalir; izdusumde sag arka duvardaki pano arkadaki odanin on duvar levhasinin tam yazisina biniyordu. Aralik `PANO_LEVHA_BOSLUGU`ndan (34) dar ve izdusum hizasi arkadaki odaya denk geliyorsa pano sol arka duvara asilir (levhalar yalniz on-sol duvardadir; sol arka duvar hicbirine dusmez). Pano hep arka katmanda cizilir.
+- **Oyun kosesindeki TV arkadan bakinca ekran gostermez (`tv_arkadan_mi`, `oyun_kosesi_ciz`, `oyun_tv_ciz`):** 90 ve 180 derecede ekran yerine arka kapak (govde, havalandirma cizgileri, guc isigi) cizilir; bu acilarda TV ve konsol minderlerde oturanlarin onunde kaldigi icin onlardan sonra cizilir.
+- **Kart basina USD / tur tavani yazilmaz (`ykt/src/pm.rs`, `rapor.rs`, `proje.rs`, `paket.rs`):** Patron'un 2026-10-28 karari (kart basina sinir yok, tek sinir haftalik kota) calisan dongusunde uygulaniyordu ama kart acan kod sabit tavan yazmaya devam ediyordu: rapor karti 1 USD / 20 tur, sapma karti 1 / 20, PY tur karti 1 / 15, WBS paket kartlari 3 / 40, kesif ve ilk kartlar 2 (ya da paket degeri) / 30. `YOM-GNL-0001` rapor karti bu yuzden `error_max_budget_usd: Reached maximum budget ($1)` ile kaldi. Bu kartlar artik `butce_usd` / `tur_siniri` satiri olmadan acilir; yalniz WBS'te acikca yazilan `Butce` / `Tur` karta gecer. Paket semasindaki `akis[].butce_usd` eski paketlerle uyum icin okunur, karta yazilmaz.
+- **`ykt saglik` butcesiz karti kusurlu saymaz (`saglik.rs` `kart_eksikleri`):** `butce_usd` / `tur_siniri` bos ya da yoksa bulgu yok; doluysa sayi olmali.
+- **Karne tablosu (`ykt-holding/src/yonetim.rs`):** kisinin kartlarinda acik butce yoksa "Maliyet (USD / butce)" sutunu `1.08 / 0` yerine `1.08 / -` gosterir.
+- `docs/SAGLIK.md`, `docs/CALISAN.md`, `docs/PAKETLER.md`: ayni kural.
+### Testler
+- Yeni: `oyun_tvsi_yalniz_90_ve_180_derecede_arkadan_gorunur`, `oda_nesnesi_arka_duvarin_sag_yarisinda_ve_duvar_icinde_kalir`, `pano_yalniz_yakin_arkadaki_levhanin_izdusumune_duser`, `butce_ve_tur_siniri_olmayan_kart_kusurlu_sayilmaz`; `rapor_karti_ve_notu_uctan_uca` ve proje ilk kart testi kartta `butce_usd:` / `tur_siniri:` satiri olmadigini dogrular.
+- **1.10.5 numarasiyla tam kosu:** lint 0 uyari (calisma alani, butun hedefler); `ykt-core` 432, `ykt-guard` 118, `ykt` 891, `ykt-holding` 530, `ykt-graph` 26, `ykt-voice` 31, `ykt-browser` 47 gecti, kalan yok; `test-paketle.js` 17 / 17. Kayitli arayuz goruntuleri (snapshot) guncellenmeden gecti. Ilk `ykt` kosusu `katalog` testleri sirasinda bellek azaldigi icin disaridan sonlandirildi (o an dort vaka kaldi gorundu); `katalog` tek basina yeniden kosuldu (49 gecti, 4 yoksayilan), kalan test dosyalari ayrica kosuldu.
+- **Gorsel dogrulama (ornek verisinin Temp altindaki salt okunur kopyasiyla):** dort binanin butun katlari dort kamera acisinda (32 goruntu) duzeltmeden once ve sonra uretildi. 0 derecede sekiz goruntunun yedisi 1.10.4 ile bayt bayt ayni, biri 15 pikselde en cok 2 birimlik kanal farki tasiyor (pano kosesi, kayan nokta yuvarlamasi). 90 / 180 / 270 derecede uc binanin ofis katlarina iki inceleyici ayri ayri bakti: nesneler arka duvarda, levhalar acik, TV arka kapagi ve derinlik sirasi dogru.
+- **Birlikte calisma denemesi (YKT Holding + BYS Ofis, 2026-12-02 09:22-09:24):** iki uygulama ayni anda uc gercek kart kosturdu (YKT: Claude ve Antigravity, BYS: Antigravity). Surec agaclari, oturum klasorleri (`~/.ykt/claude-ev`, `~/.ykt/gemini-ev` karsisinda ortak `~/.claude`, `~/.gemini`), denetim / olay gunlukleri, kancalar ve depo dallari her uygulamanin kendi alaninda kaldi; capraz iz bulunmadi.
+### Dogrulanmayan
+- BYS Ofis'in Claude motoruyla kart kosusu (BYS dongusu karti Antigravity'ye yonlendirdi) ve iki uygulamanin ayni kod deposunda kart kosturmasi denenmedi.
+- Yeni cizim yalniz ornekteki dort binanin yerlesiminde goruldu; elle yerlesimli, cok dar ya da cok genis odali katta bakilmadi (birim testler dar oda sinirini kapsar).
+### Sinir
+- Sol arka duvara gecen pano bazi acilarda izdusumde asansor kabininin kenarina yaklasir (kat rozeti kapanmaz). Arka duvara yasli yuksek yer nesneleri (kabin, kitaplik) tek hucrelik aralikta arkadaki levhanin alt kenarina degebilir.
+- Uzak makineden gelen kartta (`ortak/gelen.rs`) `butce_usd` / `tur_siniri` yerel ust sinira kirpilmaya devam eder (yoksa 3 USD / 40 tur yazilir): baska makineden gelen karta karsi guvenlik siniridir, bu surumde bilerek degistirilmedi.
+- Bu surumden once acilmis kartlardaki `butce_usd` / `tur_siniri` degerleri yerinde kalir; yeniden kosturulacak kartta alan elle bosaltilmalidir.
+
 ## v1.10.4 (2026-12-01)
 
 1.10.3 sonrasi Patron'un istedigi iki duzeltme ile gercek ornek verisinde bulunan bir tek duzelik giderildi; 1.10.3'te dogrulanmayan kalemler sinandi. Yukseltmede yapilacak bir sey yok.
