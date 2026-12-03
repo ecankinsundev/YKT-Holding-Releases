@@ -1,5 +1,31 @@
 # YKT Holding — Sürüm Geçmişi
 
+## v1.10.6 (2026-12-03)
+
+1.10.5'te dogrulanmayan "iki uygulama ayni kod deposunda" denemesi yapildi (YKT Holding + BYS Ofis, ayni depo, ayni kart kimlikleri). Yalitim adlari (`.ykt-wt/`, `ykt-kart/...`) tuttu; deneme sirasinda ve kaynak taramasinda bulunan alti YKT kusuru giderildi. Degisiklikler Claude ile Antigravity (agy) arasinda gercek kaynak uzerinden capraz incelendi (`KARAR: ONAY`). Yukseltmede yapilacak bir sey yok.
+### Degisiklikler
+- **Ozel kod yolu her yerde taninir (`ykt-core/src/proje_baglanti.rs` `bagli_kod_klasoru`; `ykt/src/planla.rs`, `pm.rs`, `ykt-core/src/kopru.rs`):** proje, kod kokunun disindaki bir depoya bagliyken (`<proje>-baglanti.json` `kod_yolu`) planlayici `dokunulur` yolunu "proje vault klasoru disinda" diye reddediyor, PY ilk kod kartinda kod kokunde ayri klasor acmaya yoneliyor, kopru calisma klasorunu yanlis yere kuruyordu. Uc cagri yeri de artik once baglanti dosyasina, yoksa kod kokune bakar.
+- **Sihirbaz ozel kod yolunu baglanti dosyasina yazar (`ykt/src/proje.rs` `uret`):** proje acilirken verilen `kod` varsayilan yerde degilse `kod_yolu` kaydedilir; ayni adli eski projeden kalmis baglanti dosyasi varsa yedeklenip uzerine yazilir (sihirbaz durmaz). Varsayilan yerdeki projede dosya yazilmaz.
+- **Yerel kurulum uygulamayi temiz ortamla acar (`ykt-holding/paket/paketle.js` `yerelKur`):** `--kur` uygulamayi betigi calistiran oturumun ortamiyla yeniden baslatiyordu; o oturumun ortam adlari (baska uygulamalarin adlari ve oturum anahtarlari dahil) uygulamaya, oradan kart oturumlarina geciyordu. Uygulama artik `explorer.exe` uzerinden, kullanicinin oturum ortamiyla acilir.
+- **Birlestirme baskasinin yarim birlestirmesine dokunmaz (`ykt/src/yalitim.rs` `birlestir`):** ana agacta bitmemis bir birlestirme (`MERGE_HEAD`) varken kart birlestirmesi hic baslamaz, kart bekler; hata sonrasi `merge --abort` yalniz `MERGE_HEAD` bu kartin dal ucuysa calisir.
+- **Acilis kurtarmasi kayitsiz kalinti klasorde ana agaca commit atmaz (`ykt/src/calisan.rs` `yarim_kurtar`):** `.ykt-wt/<ID>` kendi git agaci degilse git ana depoya dusuyor, ana agactaki commit'siz is "yarim is" diye ana dala yazilabiliyordu. Klasore dokunulmaz, Gunluk'e not duser.
+- **`.git/info/exclude` bastan yazilmaz (`yalitim.rs` `klasoru_yok_say`):** satir dosyanin sonuna eklenir; ayni anda satir ekleyen baska bir aracin satiri silinmez.
+- **Eski yerlesimden devralma yalniz kart dalinda (`yalitim.rs` `onceki_klasoru_devral`):** klasorun dali bu kartin dali degilse (ayrik `HEAD` dahil) devralinmaz.
+### Testler
+- Yeni: `birlestir_baskasinin_yarim_birlestirmesine_dokunmaz`, `yok_say_baskasinin_satirlarini_korur`, `yarim_kurtar_kendi_agaci_olmayan_klasorde_ana_agaca_dokunmaz`, `ozel_kod_yolu_baglantiya_yazilir`; `onceki_yerlesimden_yalniz_kendi_isi_devralinir` ayrik `HEAD` vakasini da dogrular.
+- **1.10.6 numarasiyla tam kosu:** lint 0 uyari (calisma alani, butun hedefler); `ykt-core` 432, `ykt-guard` 118, `ykt` 895, `ykt-holding` 530, `ykt-graph` 26, `ykt-voice` 31, `ykt-browser` 47 gecti, kalan yok; `test-paketle.js` 17 / 17. Kayitli arayuz goruntuleri (snapshot) guncellenmeden gecti. Kosu iki kez yarida kaldi (sistemin sanal bellegi tukendi; YKT disi bir surec), kalan hedefler bellek acilinca tek tek kosuldu. `akis_grafi` icindeki `bes_yuz_kartta_kurulum_yerlesim_ve_cizim_50_ms_alti` sure olcumu yuk altinda esigi asiyor (52-69 ms), tek is parcacigiyla geciyor; bu surumle ilgisi yok.
+- **Ayni depo denemesi (YKT Holding 1.10.5 + BYS Ofis, 2026-12-02 23:33 - 2026-12-03 00:09, BYS'nin `BirlikteDeneme` deposu, iki tarafta ayni kimlikler `BIR-BRL-NNNN`):** ayri dosyalarla YKT dort, BYS bir kart kosturdu (YKT: Claude ve Antigravity; BYS: Antigravity). YKT `BIR-BRL-0003` ile BYS `BIR-BRL-0002` ayni anda kostu (23:54-23:58); iki kapi (`ykt-guard denetle`, BYS'nin kapisi) ayni saniyelerde kendi klasorunde calisti. YKT `main`i once ilerletti, BYS geride kalmis tabanindan onun ustune temiz birlestirdi. Her uygulama yalniz kendi klasorunde (`.ykt-wt/<ID>` karsisinda `.kart-wt/<ID>`) ve kendi dalinda (`ykt-kart/...` karsisinda `kart/...`) calisti; karsi tarafin dali, klasoru, `info/exclude` satirlari, denetim / olay gunlukleri ve ortak ayar dosyalari degismedi (ozetler ayni). BYS, kosu sirasinda acilan `ykt-kart/...` dalini ihlal saymadi; kimlik cakismasi sorun cikarmadi. Depoya yazan surecler 0.4 sn aralikli ornekleyiciyle izlendi: yalniz her uygulamanin kendi surec agaci.
+- **Ayni dosyada cakisma (2026-12-03 08:34-08:40):** iki uygulamanin karti ayni anda `README.md` sonuna satir ekledi. YKT once birlesti; BYS kendi birlestirmesinde cakismayi saptadi, ana agaci temiz birakti (izlemede `MERGE_HEAD` ya da commit'siz degisiklik gorulmedi), kartini guncel `main`den yeniden kosturup temiz birlestirdi. Uc satir da dosyada; YKT dallari ve `info/exclude` satirlari yerinde.
+### Dogrulanmayan
+- **Ters yon:** YKT'nin ikinci birlestiren oldugu canli cakisma ve ana agacta baska uygulamanin yarim birlestirmesi (`MERGE_HEAD`) varken YKT karti canli denenmedi; ikisi de birim testle dogrulandi (`birlestir_baskasinin_yarim_birlestirmesine_dokunmaz`).
+- BYS Ofis'in Claude motoruyla kart kosusu (BYS dongusu kartlari Antigravity'ye yonlendirdi).
+### Sinir
+- Ayni depoda genel `git worktree prune` baska aracin kayip klasorlu worktree kaydini da budar; 10 dakikadan eski `index.lock` on kontrolde kaldirilir (sahibine bakilmaz).
+- Kosu sonu geri yukleme, kod deposundaki `.claude/settings*.json` kosu sirasinda baska bir uygulama tarafindan degistirildiyse onu da kosu oncesine dondurur.
+- Otomatik push acik ve `origin` tanimliysa `main`deki butun commit'ler (ayni depodaki baska uygulamaninkiler dahil) gonderilir.
+- Kod kokunun disindaki depoda, o deponun ust klasorlerindeki talimat dosyalari (`CLAUDE.md`) `claudeMdExcludes` listesinde degildir (kullanici evi ve YKT koklerinin ustleri dislanir).
+- Ayarlar > Depolama, ozel kod yoluna bagli projenin `.ykt-wt` / `.ykt-hedef` boyutunu gostermez (`depolama_ekran.rs`).
+
 ## v1.10.5 (2026-12-02)
 
 1.10.4'un "Sinir" bolumundeki iki gorsel kusur giderildi ve bir rapor kartini 1 USD'de yarim birakan sabit butce tavani kaldirildi. Kod ve goruntuler Claude ile Antigravity (agy) arasinda iki tur capraz incelendi; yalniz iki tarafin onayladigi degisiklikler girdi. Yukseltmede yapilacak bir sey yok.
